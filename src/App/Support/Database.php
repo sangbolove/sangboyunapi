@@ -61,6 +61,34 @@ final class Database
             created_at INTEGER NOT NULL,
             FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
         )');
+        $pdo->exec('CREATE TABLE IF NOT EXISTS apis (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            slug TEXT NOT NULL,
+            version TEXT NOT NULL,
+            method TEXT NOT NULL,
+            path TEXT NOT NULL,
+            base_url TEXT NULL,
+            description TEXT NULL,
+            request_example TEXT NULL,
+            response_example TEXT NULL,
+            is_active INTEGER NOT NULL DEFAULT 1,
+            created_by INTEGER NULL,
+            created_at INTEGER NOT NULL,
+            updated_at INTEGER NOT NULL,
+            FOREIGN KEY(created_by) REFERENCES users(id) ON DELETE SET NULL
+        )');
+        $pdo->exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_apis_slug_version ON apis(slug, version)');
+        $pdo->exec('CREATE TABLE IF NOT EXISTS api_import_logs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NULL,
+            file_name TEXT,
+            success_count INTEGER NOT NULL,
+            failure_count INTEGER NOT NULL,
+            errors_json TEXT,
+            created_at INTEGER NOT NULL,
+            FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE SET NULL
+        )');
 
         self::seedDefaultUser($pdo);
     }

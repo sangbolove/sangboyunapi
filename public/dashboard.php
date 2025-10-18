@@ -42,10 +42,10 @@ $messages = Flash::consume();
         .message { padding: 10px; border-radius: 4px; margin-bottom: 8px; }
         .message.error { background: #fee2e2; color: #b91c1c; }
         .message.success { background: #dcfce7; color: #166534; }
-        .actions { margin-top: 16px; }
-        .actions a { color: #2563eb; text-decoration: none; }
+        .actions { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+        .actions a { color: #2563eb; text-decoration: none; font-weight: bold; }
         .actions a:hover { text-decoration: underline; }
-    </style>
+
 </head>
 <body>
     <div class="container">
@@ -64,8 +64,9 @@ $messages = Flash::consume();
         <p>您已成功登录。默认测试账户：<code>user@example.com</code> / <code>Password123!</code></p>
 
         <div class="actions">
-            <a href="<?= htmlspecialchars(UrlGenerator::route('logout.php')) ?>">退出登录</a>
+        <a href="<?= htmlspecialchars(UrlGenerator::route('api_excel.php')) ?>">API Excel 导入导出</a>
+        <a href="<?= htmlspecialchars(UrlGenerator::route('logout.php')) ?>">退出登录</a>
         </div>
-    </div>
+
 </body>
 </html>

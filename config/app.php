@@ -16,4 +16,8 @@ return [
         'from_name' => 'Security Team',
         'log_path' => __DIR__ . '/../data/mail.log',
     ],
+    'api_excel' => [
+        'log_path' => __DIR__ . '/../data/api_import.log',
+        'allowed_methods' => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    ],
 ];

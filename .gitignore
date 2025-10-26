@@ -9,3 +9,4 @@
 *.log
 /cache/
 /storage/
+/public/uploads/

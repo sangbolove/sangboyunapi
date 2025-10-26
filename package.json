@@ -1,0 +1,16 @@
+{
+  "name": "c4-security-admin",
+  "version": "1.0.0",
+  "description": "C4 Security Settings Panel and Operation Logs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["security", "admin", "audit"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "better-sqlite3": "^9.2.2"
+  }
+}

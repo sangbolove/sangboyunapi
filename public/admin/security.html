@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>安全设置面板 - C4 Admin</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .header h1 {
+      color: #333;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h2 {
+      color: #333;
+      font-size: 20px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #667eea;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .form-group .description {
+      display: block;
+      color: #999;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+      font-family: monospace;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #5a6268;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(108, 117, 125, 0.4);
+    }
+
+    .btn-success {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #218838;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(40, 167, 69, 0.4);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .alert {
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .alert-error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    table th,
+    table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    table th {
+      background: #f8f9fa;
+      color: #333;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    table td {
+      font-size: 13px;
+      color: #666;
+    }
+
+    table tbody tr:hover {
+      background: #f8f9fa;
+    }
+
+    .log-changes {
+      max-width: 300px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: monospace;
+      font-size: 11px;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🔒 安全设置面板</h1>
+      <p>配置系统安全参数，管理操作审计日志</p>
+    </div>
+
+    <div id="alert" class="alert"></div>
+
+    <div class="card">
+      <h2>安全配置</h2>
+      <form id="settingsForm">
+        <div class="form-group">
+          <label for="failed_login_lockout_threshold">
+            失败登录锁定阈值
+            <span class="description">连续失败登录尝试次数达到此阈值后将锁定账户</span>
+          </label>
+          <input type="number" id="failed_login_lockout_threshold" name="failed_login_lockout_threshold" min="1" max="100" required>
+        </div>
+
+        <div class="form-group">
+          <label for="failed_login_lockout_duration">
+            锁定持续时间（分钟）
+            <span class="description">账户锁定后的持续时间</span>
+          </label>
+          <input type="number" id="failed_login_lockout_duration" name="failed_login_lockout_duration" min="1" max="1440" required>
+        </div>
+
+        <div class="form-group">
+          <label for="cors_whitelist">
+            CORS 白名单
+            <span class="description">允许跨域请求的域名列表（JSON 数组格式）</span>
+          </label>
+          <textarea id="cors_whitelist" name="cors_whitelist" placeholder='["https://example.com", "https://app.example.com"]' required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="ip_rate_limit_threshold">
+            IP 限流阈值
+            <span class="description">单个 IP 在时间窗口内允许的最大请求数</span>
+          </label>
+          <input type="number" id="ip_rate_limit_threshold" name="ip_rate_limit_threshold" min="1" max="10000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="ip_rate_limit_window">
+            IP 限流时间窗口（秒）
+            <span class="description">计算请求频率的时间窗口</span>
+          </label>
+          <input type="number" id="ip_rate_limit_window" name="ip_rate_limit_window" min="1" max="3600" required>
+        </div>
+
+        <div class="button-group">
+          <button type="submit" class="btn btn-primary" id="saveBtn">保存设置</button>
+          <button type="button" class="btn btn-secondary" id="resetBtn">重置</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>操作审计日志</h2>
+      <div class="button-group">
+        <button type="button" class="btn btn-success" id="exportJsonBtn">导出 JSON</button>
+        <button type="button" class="btn btn-success" id="exportCsvBtn">导出 CSV</button>
+        <button type="button" class="btn btn-secondary" id="refreshLogsBtn">刷新日志</button>
+      </div>
+      
+      <div id="logsLoading" class="loading" style="display: none;">
+        <div class="spinner"></div>
+        <p>加载中...</p>
+      </div>
+
+      <div class="table-container">
+        <table id="auditLogsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>操作者</th>
+              <th>IP 地址</th>
+              <th>操作</th>
+              <th>变更内容</th>
+              <th>时间</th>
+            </tr>
+          </thead>
+          <tbody id="logsTableBody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let originalSettings = {};
+
+    async function showAlert(message, type = 'success') {
+      const alertEl = document.getElementById('alert');
+      alertEl.textContent = message;
+      alertEl.className = `alert alert-${type} show`;
+      
+      setTimeout(() => {
+        alertEl.classList.remove('show');
+      }, 5000);
+    }
+
+    async function loadSettings() {
+      try {
+        const response = await fetch('/api/settings');
+        const result = await response.json();
+        
+        if (result.success) {
+          originalSettings = {};
+          result.data.forEach(setting => {
+            const input = document.getElementById(setting.key);
+            if (input) {
+              input.value = setting.value;
+              originalSettings[setting.key] = setting.value;
+            }
+          });
+        } else {
+          showAlert('加载设置失败', 'error');
+        }
+      } catch (error) {
+        console.error('Error loading settings:', error);
+        showAlert('加载设置时发生错误', 'error');
+      }
+    }
+
+    async function loadAuditLogs() {
+      const logsTableBody = document.getElementById('logsTableBody');
+      const logsLoading = document.getElementById('logsLoading');
+      
+      try {
+        logsLoading.style.display = 'block';
+        logsTableBody.innerHTML = '';
+        
+        const response = await fetch('/api/audit-logs?limit=100');
+        const result = await response.json();
+        
+        if (result.success) {
+          if (result.data.length === 0) {
+            logsTableBody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: #999;">暂无操作日志</td></tr>';
+          } else {
+            result.data.forEach(log => {
+              const row = document.createElement('tr');
+              row.innerHTML = `
+                <td>${log.id}</td>
+                <td>${log.operator}</td>
+                <td>${log.ip_address}</td>
+                <td>${log.action}</td>
+                <td class="log-changes" title="${escapeHtml(log.changes || '')}">${escapeHtml(log.changes || '')}</td>
+                <td>${new Date(log.created_at).toLocaleString('zh-CN')}</td>
+              `;
+              logsTableBody.appendChild(row);
+            });
+          }
+        } else {
+          showAlert('加载日志失败', 'error');
+        }
+      } catch (error) {
+        console.error('Error loading audit logs:', error);
+        showAlert('加载日志时发生错误', 'error');
+      } finally {
+        logsLoading.style.display = 'none';
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function validateCorsWhitelist(value) {
+      try {
+        const parsed = JSON.parse(value);
+        return Array.isArray(parsed);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const saveBtn = document.getElementById('saveBtn');
+      saveBtn.disabled = true;
+      
+      try {
+        const formData = new FormData(e.target);
+        const settings = [];
+        
+        for (const [key, value] of formData.entries()) {
+          if (key === 'cors_whitelist') {
+            if (!validateCorsWhitelist(value)) {
+              showAlert('CORS 白名单格式错误，请输入有效的 JSON 数组', 'error');
+              return;
+            }
+          }
+          settings.push({ key, value });
+        }
+        
+        const response = await fetch('/api/settings', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ settings })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          showAlert('设置保存成功！', 'success');
+          await loadSettings();
+          await loadAuditLogs();
+        } else {
+          showAlert(`保存失败: ${result.error}`, 'error');
+        }
+      } catch (error) {
+        console.error('Error saving settings:', error);
+        showAlert('保存设置时发生错误', 'error');
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      Object.keys(originalSettings).forEach(key => {
+        const input = document.getElementById(key);
+        if (input) {
+          input.value = originalSettings[key];
+        }
+      });
+      showAlert('已重置为原始值', 'success');
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', async () => {
+      try {
+        window.location.href = '/api/audit-logs/export?format=json';
+        showAlert('JSON 导出已开始', 'success');
+      } catch (error) {
+        console.error('Error exporting JSON:', error);
+        showAlert('导出失败', 'error');
+      }
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', async () => {
+      try {
+        window.location.href = '/api/audit-logs/export?format=csv';
+        showAlert('CSV 导出已开始', 'success');
+      } catch (error) {
+        console.error('Error exporting CSV:', error);
+        showAlert('导出失败', 'error');
+      }
+    });
+
+    document.getElementById('refreshLogsBtn').addEventListener('click', () => {
+      loadAuditLogs();
+    });
+
+    loadSettings();
+    loadAuditLogs();
+  </script>
+</body>
+</html>

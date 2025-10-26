@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --color-primary: 37 99 235;
+  --color-surface: 255 255 255;
+  --color-muted: 241 245 249;
+  --color-border: 226 232 240;
+  --color-accent: 15 118 110;
+  --color-text: 15 23 42;
+  --color-text-on-primary: 255 255 255;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --color-primary: 59 130 246;
+  --color-surface: 15 23 42;
+  --color-muted: 15 23 42;
+  --color-border: 51 65 85;
+  --color-accent: 94 234 212;
+  --color-text: 226 232 240;
+  --color-text-on-primary: 15 23 42;
+}
+
+body {
+  @apply bg-muted/40 text-slate-800 font-sans;
+}
+
+a {
+  color: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}

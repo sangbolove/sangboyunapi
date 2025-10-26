@@ -3,6 +3,7 @@
 
 declare(strict_types=1);
 
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Database\Migrations\DatabaseMigrationRepository;
 use Illuminate\Database\Migrations\Migrator;
 use Illuminate\Filesystem\Filesystem;
@@ -20,7 +21,7 @@ $repository = new DatabaseMigrationRepository($databaseManager, $config['migrati
 try {
     if (! $repository->repositoryExists()) {
         $repository->createRepository();
-        fwrite(STDOUT, "Migration table created successfully." . PHP_EOL);
+        fwrite(STDOUT, 'Migration table created successfully.' . PHP_EOL);
     }
 
     $migrator = new Migrator($repository, $databaseManager, new Filesystem(), $container);
@@ -40,5 +41,15 @@ try {
     fwrite(STDOUT, 'Migrations completed successfully.' . PHP_EOL);
 } catch (Throwable $exception) {
     fwrite(STDERR, 'Migration failed: ' . $exception->getMessage() . PHP_EOL);
+    exit(1);
+}
+
+try {
+    $seeder = new DatabaseSeeder($capsule);
+    $seeder->run();
+
+    fwrite(STDOUT, 'Seeders executed successfully.' . PHP_EOL);
+} catch (Throwable $exception) {
+    fwrite(STDERR, 'Seeding failed: ' . $exception->getMessage() . PHP_EOL);
     exit(1);
 }

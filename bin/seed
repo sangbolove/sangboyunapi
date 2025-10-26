@@ -1,0 +1,22 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Database\Seeders\DatabaseSeeder;
+use Throwable;
+
+$bootstrap = require __DIR__ . '/../bootstrap/app.php';
+
+/** @var \Illuminate\Database\Capsule\Manager $capsule */
+$capsule = $bootstrap['capsule'];
+
+try {
+    $seeder = new DatabaseSeeder($capsule);
+    $seeder->run();
+
+    fwrite(STDOUT, 'Database seeding completed successfully.' . PHP_EOL);
+} catch (Throwable $exception) {
+    fwrite(STDERR, 'Database seeding failed: ' . $exception->getMessage() . PHP_EOL);
+    exit(1);
+}

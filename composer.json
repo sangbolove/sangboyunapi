@@ -12,7 +12,8 @@
     },
     "autoload": {
         "psr-4": {
-            "App\\": "app/"
+            "App\\": "app/",
+            "Database\\Seeders\\": "database/seeders/"
         },
         "files": [
             "bootstrap/helpers.php"
@@ -22,6 +23,7 @@
         "sort-packages": true
     },
     "scripts": {
-        "migrate": "php bin/migrate"
+        "migrate": "php bin/migrate",
+        "seed": "php bin/seed"
     }
 }

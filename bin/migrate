@@ -1,0 +1,44 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Database\Migrations\DatabaseMigrationRepository;
+use Illuminate\Database\Migrations\Migrator;
+use Illuminate\Filesystem\Filesystem;
+use Throwable;
+
+$bootstrap = require __DIR__ . '/../bootstrap/app.php';
+
+$container = $bootstrap['container'];
+$capsule = $bootstrap['capsule'];
+$config = $bootstrap['config'];
+
+$databaseManager = $capsule->getDatabaseManager();
+$repository = new DatabaseMigrationRepository($databaseManager, $config['migrations'] ?? 'migrations');
+
+try {
+    if (! $repository->repositoryExists()) {
+        $repository->createRepository();
+        fwrite(STDOUT, "Migration table created successfully." . PHP_EOL);
+    }
+
+    $migrator = new Migrator($repository, $databaseManager, new Filesystem(), $container);
+
+    $paths = [realpath(__DIR__ . '/../database/migrations')];
+    $migrator->run($paths);
+
+    $notes = $migrator->getNotes();
+    if (empty($notes)) {
+        fwrite(STDOUT, 'Nothing to migrate.' . PHP_EOL);
+    } else {
+        foreach ($notes as $note) {
+            fwrite(STDOUT, $note . PHP_EOL);
+        }
+    }
+
+    fwrite(STDOUT, 'Migrations completed successfully.' . PHP_EOL);
+} catch (Throwable $exception) {
+    fwrite(STDERR, 'Migration failed: ' . $exception->getMessage() . PHP_EOL);
+    exit(1);
+}

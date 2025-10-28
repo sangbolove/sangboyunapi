@@ -1,0 +1,12 @@
+# Application storage
+/storage/*.sqlite
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/

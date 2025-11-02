@@ -1,0 +1,113 @@
+#!/usr/bin/env php
+<?php
+
+require __DIR__ . '/../tests/bootstrap.php';
+
+use PHPUnit\Framework\AssertionFailedError;
+use PHPUnit\Framework\TestCase;
+use Throwable;
+
+$testDirectory = realpath(__DIR__ . '/../tests');
+if ($testDirectory === false) {
+    fwrite(STDERR, "Tests directory not found." . PHP_EOL);
+    exit(1);
+}
+
+$testFiles = [];
+$iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($testDirectory));
+foreach ($iterator as $file) {
+    /** @var SplFileInfo $file */
+    if (!$file->isFile()) {
+        continue;
+    }
+    $filename = $file->getFilename();
+    if (substr($filename, -8) === 'Test.php') {
+        $testFiles[] = $file->getRealPath();
+    }
+}
+
+sort($testFiles);
+
+$testClasses = [];
+foreach ($testFiles as $file) {
+    $before = get_declared_classes();
+    require_once $file;
+    $after = get_declared_classes();
+    $newClasses = array_diff($after, $before);
+    foreach ($newClasses as $class) {
+        if (is_subclass_of($class, TestCase::class)) {
+            $testClasses[] = $class;
+        }
+    }
+}
+
+$totalTests = 0;
+$totalAssertions = 0;
+$failures = [];
+
+foreach ($testClasses as $class) {
+    $methods = array_filter(get_class_methods($class), static function (string $method): bool {
+        return strncmp($method, 'test', 4) === 0;
+    });
+
+    sort($methods);
+
+    foreach ($methods as $method) {
+        $totalTests++;
+        $failureCountBefore = count($failures);
+
+        /** @var TestCase $testInstance */
+        $testInstance = new $class();
+
+        $setUpSucceeded = false;
+        try {
+            $testInstance->setUp();
+            $setUpSucceeded = true;
+        } catch (Throwable $throwable) {
+            $failures[] = sprintf('%s::%s - setUp error: %s', $class, $method, $throwable->getMessage());
+        }
+
+        $beforeAssertions = $testInstance->getAssertionCount();
+
+        if ($setUpSucceeded) {
+            try {
+                $testInstance->{$method}();
+            } catch (AssertionFailedError $exception) {
+                $failures[] = sprintf('%s::%s - %s', $class, $method, $exception->getMessage());
+            } catch (Throwable $throwable) {
+                $failures[] = sprintf('%s::%s - Unexpected error: %s', $class, $method, $throwable->getMessage());
+            }
+        }
+
+        if ($setUpSucceeded) {
+            try {
+                $testInstance->tearDown();
+            } catch (Throwable $throwable) {
+                $failures[] = sprintf('%s::%s - tearDown error: %s', $class, $method, $throwable->getMessage());
+            }
+        }
+
+        $afterAssertions = $testInstance->getAssertionCount();
+        $totalAssertions += max(0, $afterAssertions - $beforeAssertions);
+
+        if (count($failures) > $failureCountBefore) {
+            echo 'F';
+        } else {
+            echo '.';
+        }
+    }
+}
+
+echo PHP_EOL;
+
+if ($failures !== []) {
+    echo "Failures:" . PHP_EOL;
+    foreach ($failures as $failure) {
+        echo ' - ' . $failure . PHP_EOL;
+    }
+    printf("Tests: %d, Assertions: %d, Failures: %d" . PHP_EOL, $totalTests, $totalAssertions, count($failures));
+    exit(1);
+}
+
+printf("Tests: %d, Assertions: %d" . PHP_EOL, $totalTests, $totalAssertions);
+exit(0);

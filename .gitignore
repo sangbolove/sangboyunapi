@@ -1,0 +1,17 @@
+# General PHP / Composer
+/vendor/
+/composer.lock
+
+# Node / Frontend
+/node_modules/
+/package-lock.json
+/yarn.lock
+/pnpm-lock.yaml
+
+# Environment files
+.env
+.env.*
+
+# IDE & Editor directories
+/.idea/
+/.vscode/

@@ -1,0 +1,7 @@
+/data/*.sqlite
+/data/*.db
+/vendor/
+/node_modules/
+/.env
+/.idea
+.DS_Store

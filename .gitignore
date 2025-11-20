@@ -1,0 +1,17 @@
+# Dependency directories
+vendor/
+node_modules/
+
+# Environment and secrets
+.env
+*.env
+
+# Logs and caches
+*.log
+logs/
+cache/
+
+# IDE settings
+.idea/
+.vscode/
+.DS_Store

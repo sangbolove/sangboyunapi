@@ -1,0 +1,10 @@
+/vendor/
+/vendor
+/media
+/node_modules/
+/storage/*.sqlite
+/.env
+/.phpunit.result.cache
+/.idea/
+/.vscode/
+composer.lock

@@ -1,0 +1,14 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Vendors
+/vendor/
+
+# Cache & logs
+/storage/cache/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+/vendor/
+/bootstrap/cache/
+/.env
+/.DS_Store
+/.idea/
+/phpunit.xml
+.phpunit.result.cache

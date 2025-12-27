@@ -1,0 +1,9 @@
+/vendor/
+/storage/cache/*
+!/storage/cache/.gitignore
+/storage/logs/*
+!/storage/logs/.gitignore
+/storage/database/*
+!/storage/database/.gitignore
+/.env
+/.DS_Store

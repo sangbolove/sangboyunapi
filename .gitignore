@@ -1,0 +1,12 @@
+# B3 Installer defaults
+/vendor/
+/composer.lock
+/.env
+/.env.*
+/.idea/
+/.vscode/
+.DS_Store
+*.log
+/cache/
+/storage/
+/public/uploads/

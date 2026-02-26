@@ -1,0 +1,20 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Environment & cache
+.env
+.env.*
+/.cache/
+/storage/
+
+# Logs
+*.log
+*.tmp
+*.cache
+
+# IDE & system files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db

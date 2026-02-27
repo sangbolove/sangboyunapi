@@ -1,0 +1,19 @@
+{
+    "name": "project/install-wizard",
+    "description": "Installation wizard environment check using Slim",
+    "type": "project",
+    "require": {
+        "php": "^8.0",
+        "slim/slim": "^4.12",
+        "slim/psr7": "^1.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "scripts": {
+        "start": "php -S localhost:8080 -t public",
+        "test": "php tests/run.php"
+    }
+}
